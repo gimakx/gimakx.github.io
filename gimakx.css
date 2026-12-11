@@ -341,6 +341,7 @@ footer{background:var(--navy-mid);border-top:1px solid rgba(255,255,255,0.06)}
 .size-table td{padding:8px 6px;border:1px solid rgba(255,255,255,0.04);text-align:center;font-family:'Barlow Condensed','Barlow Condensed Fallback',sans-serif;font-weight:700;font-size:12px;color:rgba(255,255,255,0.55);background:var(--navy-card)}
 .size-table td:first-child{background:rgba(8,17,31,0.8);color:rgba(255,255,255,0.4);font-size:10px;letter-spacing:0.5px;white-space:nowrap}
 .size-table td.a0{color:#64B5F6}.size-table td.a1{color:#81C784}.size-table td.a2{color:var(--gold-light)}.size-table td.a3{color:#FF8A65}.size-table td.a4{color:#CE93D8}
+.size-table td.a1l{color:#C8E6C9;background:rgba(129,199,132,0.16)}.size-table td.a2l{color:#FFE9A8;background:rgba(240,196,92,0.18)}.size-table td.a3l{color:#FFCCBC;background:rgba(255,138,101,0.16)}.size-table td.a5{color:#F48FB1}.size-table td.a6{color:#80DEEA}
 .size-table td.w1{color:#F48FB1}.size-table td.w2{color:#80DEEA}.size-table td.w3{color:#A5D6A7}.size-table td.w4{color:#FFCC02}
 .size-table td.k0{color:#90CAF9}.size-table td.k1{color:#A5D6A7}.size-table td.k2{color:var(--gold-light)}.size-table td.k3{color:#FF8A65}.size-table td.k4{color:#CE93D8}
 
