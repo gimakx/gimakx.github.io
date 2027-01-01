@@ -1064,6 +1064,7 @@ function updateSummary(){
   document.getElementById('rfqCat').textContent=state.category;
   document.getElementById('rfqSize').textContent=state.size||'not selected';
   document.getElementById('galleryCaption').innerHTML='<b>'+state.color+'</b> · GiPro '+state.weight.split(' · ')[0];
+  if(state.asked)syncConfigToRFQ();   // once a quote is asked for, the form and the WhatsApp button follow the picker
 }
 
 // Weight
@@ -1144,6 +1145,7 @@ document.querySelectorAll('#catOpts .config-opt').forEach(b=>{
 
 // Push config into the quote form's notes when CTA clicked
 function syncConfigToRFQ(){
+  state.asked=true;
   const wsel=document.querySelector('#rfq select');
   if(wsel){
     const w=state.weight.split(' · ')[0];

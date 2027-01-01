@@ -864,6 +864,7 @@ function render(){
   if(img.getAttribute('src')!==v.src)img.src=v.src;
   img.alt=v.alt;
   document.getElementById('galleryCaption').innerHTML=v.cap;
+  if(state.asked)syncConfigToRFQ();   // once a quote is asked for, the form and the WhatsApp button follow the picker
 }
 
 document.querySelectorAll('#evoConfig .config-options[data-key]').forEach(group=>{
@@ -885,6 +886,7 @@ document.getElementById('siliconeGripper').addEventListener('change',e=>{
 
 // Push the selection into the quote form's notes when the CTA is clicked
 function syncConfigToRFQ(){
+  state.asked=true;
   const sel=document.getElementById('rfq-sleeve');
   if(sel&&state.product!=='sh')sel.value=state.sleeve+' Sleeve';
   const ta=document.getElementById('rfq-details');
