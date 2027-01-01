@@ -38,7 +38,7 @@
     var s = v >= 10 ? String(Math.round(v)) : v.toFixed(2);
     // A USD price authored with cents ($24.99) is the price list: show it as written, never rounded.
     if (cur === 'USD' && usd % 1 !== 0) s = usd.toFixed(2);
-    return SYMBOL[cur] + s;
+    return SYMBOL[cur] + s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
 
   function apply(cur) {
