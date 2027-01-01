@@ -392,6 +392,7 @@
   <div class="rfq-left">
     <h2>REQUEST <br>A QUOTE.</h2>
     <p>Badge artwork, or a list of belt ranks and quantities, is enough for us to price a run. Quotes come back inside 24 hours, straight from the people making the order, with a 10-unit minimum on each design.</p>
+    <a id="wa-rfq" href="https://wa.me/923107197037?text=Hi%20Gimakx%2C%20I%27d%20like%20to%20request%20a%20quote." class="btn-gold btn-wa" target="_blank" rel="noopener noreferrer">Get a Quote on WhatsApp</a>
   </div>
   <div class="rfq-right">
     <h3>Quote — Accessories</h3>
@@ -481,6 +482,7 @@
 function setProduct(name){
   var sel=document.getElementById('productSelect')
   if(sel){for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===name){sel.selectedIndex=i;break}}}
+  if(window.gimakxAsk)gimakxAsk('Product: '+name)
 }
 // Build the RFQ message from the form and hand it to the channel the buyer chose.
 // No backend: WhatsApp opens wa.me pre-filled; Email opens a pre-filled mailto draft.

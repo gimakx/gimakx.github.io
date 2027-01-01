@@ -178,6 +178,14 @@ function onActivate(e) {
   a.href = tagUrl(a.href, rec.source);
 }
 
+/* The quote section's WhatsApp button stands beside the form. When a visitor asks for a quote on something
+   they picked, the page puts that line in the form and hands it here too, so the button asks about the same
+   item. Setting the href anew also drops an older stamp; the click adds the stamp again. */
+window.gimakxAsk = function (line) {
+  var a = document.getElementById('wa-rfq');
+  if (a) a.href = a.href.split('?')[0] + '?text=' + encodeURIComponent(OPENER + '\n\n' + line.trim());
+};
+
 /* ---------- boot ---------- */
 
 var first = capture();
