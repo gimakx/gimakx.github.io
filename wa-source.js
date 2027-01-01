@@ -1,7 +1,8 @@
-/* Gimakx WhatsApp source tagging.
-   Every WhatsApp CTA leaves carrying the name of the channel the visitor
-   arrived from — ChatGPT, Google, Facebook, Website — so an inbound quote
-   request says where it came from instead of being guessed at afterwards.
+/* Gimakx WhatsApp and email source tagging.
+   Every WhatsApp CTA and every link to our email address leaves carrying the
+   name of the channel the visitor arrived from — ChatGPT, Google, Facebook,
+   Website — so an inbound quote request says where it came from instead of
+   being guessed at afterwards.
 
    First-touch, not last-touch. The referrer is captured the first time someone
    lands on the site and reused from then on. By the time a buyer has read two
@@ -21,6 +22,8 @@ var TTL_DAYS  = 30;
 var FALLBACK  = 'Website';   // no referrer: typed, bookmarked, or stripped
 var OPENER    = 'Hi Gimakx, I’d like to request a quote.';
 var MARK      = '— Source: ';
+var MAIL_LINK = 'mailto:support@gimakx.com';
+var MAIL_MARK = 'Sent from the Gimakx website - Source: ';
 
 /* ---------- referrer host -> channel name ----------
 
@@ -170,12 +173,27 @@ function tagUrl(url, source) {
          'text=' + encodeURIComponent(OPENER + line);
 }
 
+/* An email still opens as a blank draft, with the stamp at the foot: people write
+   their own greeting, and not every mail is about a quote. The stamp is plain ASCII
+   because Outlook can garble a long dash or a dot in a mailto link, and a line break
+   follows it so that text typed below cannot run into the channel's name. */
+function tagMail(url, source) {
+  if (url.indexOf('body=') !== -1) return url;
+  return url + (url.indexOf('?') === -1 ? '?' : '&') +
+         'body=' + encodeURIComponent('\r\n\r\n\r\n' + MAIL_MARK + source + '\r\n');
+}
+
 function onActivate(e) {
-  var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
+  var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"], a[href^="' + MAIL_LINK + '"]') : null;
   if (!a) return;
-  var rec = capture();
+  var mail = a.protocol === 'mailto:';
+  if (mail && e.button === 2) return;   // a right-click is there to copy the address
+  var rec = capture(), was = a.href;
   mirrorToClarity(rec);
-  a.href = tagUrl(a.href, rec.source);
+  a.href = mail ? tagMail(was, rec.source) : tagUrl(was, rec.source);
+  // The browser has read the link by then. Back to the bare address, which some
+  // visitors copy when the click opened no mail app.
+  if (mail) setTimeout(function () { a.href = was; }, 0);
 }
 
 /* The quote section's WhatsApp button stands beside the form. When a visitor asks for a quote on something
