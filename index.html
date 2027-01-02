@@ -112,7 +112,8 @@
 .hero-h1{font-family:'Barlow Condensed','Barlow Condensed Fallback',sans-serif;font-size:clamp(64px,9vw,130px);font-weight:900;line-height:0.88;text-transform:uppercase;letter-spacing:-1px;margin-bottom:24px}
 .hero-h1 strong{display:block;color:var(--gold)}
 .hero-h1 .outline{-webkit-text-stroke:2px rgba(255,255,255,0.2);color:transparent;display:block}
-.hero-sub{font-size:16px;font-weight:300;line-height:1.8;color:rgba(255,255,255,0.5);max-width:420px;margin-bottom:40px}
+.hero-sub{font-size:16px;font-weight:300;line-height:1.8;color:rgba(255,255,255,0.84);max-width:450px;margin-bottom:40px}
+.hero-ctas .btn-gold::after{content:'';order:-1;flex:none;width:20px;height:20px;background:url(images/whatsapp.webp) center/contain no-repeat}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
 .hero-right{display:flex;flex-direction:column;gap:16px;align-items:flex-end}
 .hero-stat{text-align:right}
@@ -268,11 +269,14 @@
 @media(max-width:560px){
   .secondary-grid{grid-template-columns:1fr}
   .hero{height:auto;min-height:max(58vh,360px)}
-  .hero-content{padding:120px 4% 32px}
-  .hero-h1{font-size:clamp(42px,12vw,64px)}
-  .hero-sub{font-size:14px;margin-bottom:28px}
+  .hero-left .hero-tag{display:none}
+  .hero-content{padding:min(176px,45.5vw) 5% 30px}
+  .hero-overlay{background:linear-gradient(to top,rgba(8,17,31,0.96) 0%,rgba(8,17,31,0.74) 48%,rgba(8,17,31,0.08) 82%)}
+  .hero-h1{font-size:clamp(42px,12vw,64px);margin-bottom:14px}
+  .hero-sub{font-size:15px;line-height:1.55;margin-bottom:16px}
   .hero-ctas{flex-direction:column;align-items:stretch;gap:10px}
-  .hero-ctas .btn-gold,.hero-ctas .btn-outline{text-align:center;justify-content:center;padding:13px 20px;font-size:11px}
+  .hero-ctas .btn-gold,.hero-ctas .btn-outline{text-align:center;justify-content:center;padding:13px 20px;font-size:12px}
+  .hero-ctas .btn-gold{padding:13px 20px;font-size:13px}
 }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* ── Gold dust particle background (sits BEHIND all page content) ── */
@@ -331,12 +335,34 @@ body{background:transparent}
     <div class="hero-left">
       <div class="hero-tag"><span class="hero-tag-dot"></span><span>B2B Only · Factory Direct · MOQ 10 Units</span></div>
       <h1 class="hero-h1">Custom BJJ Gi <strong>Manufacturer</strong></h1>
-      <p class="hero-sub">Gimakx manufactures custom BJJ Gis, rash guards, and academy apparel — factory-direct for academies, gyms, and fight brands worldwide. IBJJF-approved fabrics, full private labeling, minimum order just 10 units per design.</p>
+      <p class="hero-sub">Gimakx manufactures custom BJJ Gis, rash guards, and academy apparel, factory-direct for academies, gyms, and fight brands worldwide. Gis cost <strong><span data-usd="30">$30</span>–<span data-usd="50">$50</span> each</strong> before freight from <strong>10 per design</strong>, ready in <strong>3–4 weeks</strong>.</p>
       <div class="hero-ctas">
         <a href="https://wa.me/923107197037?text=Hi%20Gimakx%2C%20I%27m%20interested%20in%20a%20wholesale%20BJJ%20Gi%20quote." class="btn-gold" target="_blank" rel="noopener noreferrer">Contact on WhatsApp</a>
         <a href="#gipro" class="btn-outline">Explore GiPro</a>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- Quick answers: the prices repeat the lists on the Gi and Evosoft pages, change them together -->
+<section class="qa-band" aria-label="Prices, minimum order, lead time and shipping">
+  <table class="qa-table">
+    <caption>Price per Gi with your logo embroidered, before freight</caption>
+    <thead><tr><th scope="col">Quantity</th><th scope="col">Aerotough<small>380 gsm</small></th><th scope="col">Fortitude<small>450 gsm</small></th><th scope="col">Monolith<small>500 gsm</small></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">10–19</th><td data-usd="40">$40</td><td data-usd="45">$45</td><td data-usd="50">$50</td></tr>
+      <tr><th scope="row">20–49</th><td data-usd="35">$35</td><td data-usd="40">$40</td><td data-usd="45">$45</td></tr>
+      <tr><th scope="row">50+</th><td data-usd="30">$30</td><td data-usd="35">$35</td><td data-usd="40">$40</td></tr>
+    </tbody>
+  </table>
+  <div>
+    <dl class="qa-facts">
+      <dt>Minimum</dt><dd>10 per design, in any mix of sizes</dd>
+      <dt>Lead time</dt><dd>3–4 weeks to make, then 8–20 days by air or 40–50 business days by sea</dd>
+      <dt>Shipping</dt><dd>DAP to your address. You pay the freight, quoted up front, and any customs duties and import tax.</dd>
+    </dl>
+    <span class="fx-note" data-fx-note></span>
+    <p class="qa-more">Rash guards cost <span data-usd="13.99">$13.99</span>–<span data-usd="24.99">$24.99</span> and No-Gi shorts <span data-usd="10.99">$10.99</span>–<span data-usd="20.99">$20.99</span> each, before freight. <a class="cite" href="wholesale.html#prices">See all prices</a></p>
   </div>
 </section>
 
